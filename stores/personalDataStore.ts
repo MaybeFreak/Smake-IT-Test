@@ -2,6 +2,7 @@ import { OnFetchErrorContext } from "@vueuse/core";
 import { _AsyncData } from "nuxt/dist/app/composables/asyncData";
 import { defineStore } from "pinia";
 import { OrderErrorResponse, orderErrorResSchema } from "~/schemas/apiSchemas";
+import { useToastStore } from "./toastStore";
 
 export const usePersonalDataStore = defineStore("personalData", () => {
   const formFunctions = useFormFunctionality<["name", "address"]>({
@@ -46,6 +47,12 @@ export const usePersonalDataStore = defineStore("personalData", () => {
   }
 
   function handleSubmitErrors(errors: OrderErrorResponse["errors"]) {
+    const toastStore = useToastStore();
+    toastStore.triggerNewToast({
+      title: "Checkout Error",
+      message: "Please check your information",
+    });
+
     Object.entries(errors).forEach(([field, errors]) => {
       // TODO: add validation for request
       formFunctions.setFieldError(
