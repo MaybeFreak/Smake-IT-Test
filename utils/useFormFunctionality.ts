@@ -1,4 +1,4 @@
-import { BaseFormField, FormField } from "~/types/utils/useFormFunctionality";
+import { BaseFormField, FormField } from "~/types";
 
 export default function useFormFunctionality<
   FieldKeys extends readonly string[]
