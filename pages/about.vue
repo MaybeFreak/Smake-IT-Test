@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useMetaStore } from "~/stores/metaStore";
+import { useToastStore } from "~/stores/toastStore";
 
 const metaStore = useMetaStore();
 metaStore.setMeta({
@@ -12,9 +13,7 @@ metaStore.setMeta({
   <div
     class="self-center justify-self-center flex flex-col gap-8 items-center p-8"
   >
-    <span class="text-center text-stone-500 font-medium text-4xl">
-      This is a Demo Page
-    </span>
-    <Button label="Back" @click="$router.back()">Back</Button>
+    <LargeText as="h2"> This is a Demo Page </LargeText>
+    <Button @click="$router.back()">Back</Button>
   </div>
 </template>

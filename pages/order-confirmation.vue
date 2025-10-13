@@ -17,9 +17,9 @@ const designerStore = useDesignerStore();
   <div
     class="self-center justify-self-center flex flex-col gap-8 items-center p-8"
   >
-    <span class="text-stone-500 font-medium text-center text-4xl">
-      Thank you for your order!
-    </span>
+    <LargeText as="h2" class="text-stone-500 font-medium text-center text-4xl">
+      Thank you for your order.
+    </LargeText>
     <Button
       label="Back"
       @click="
