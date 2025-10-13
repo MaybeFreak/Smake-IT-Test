@@ -31,45 +31,8 @@ if (!designerStore.selectedColor || !designerStore.selectedMotive) {
           <span>Motive: {{ designerStore.selectedMotive.name }}</span>
         </div>
       </div>
-      <Card class="flex flex-col gap-6">
-        <h2 class="text-2xl font-light tracking-widest">Order Data</h2>
-        <ul class="font-medium text-xl flex flex-col gap-2">
-          <li class="flex justify-between">
-            <span>Shirt:</span>
-            <span> {{ designerStore.selectedColor.price.toFixed(2) }}$ </span>
-          </li>
-          <li class="flex justify-between">
-            <span>Motive:</span>
-            <span> {{ designerStore.selectedMotive.price.toFixed(2) }}$ </span>
-          </li>
-        </ul>
-
-        <div class="mt-auto flex flex-col gap-2">
-          <hr />
-          <div class="flex justify-between font-medium text-xl">
-            <span>Total:</span>
-            <span>
-              {{
-                (
-                  designerStore.selectedColor.price +
-                  designerStore.selectedMotive.price
-                ).toFixed(2)
-              }}$</span
-            >
-          </div>
-        </div>
-      </Card>
-      <Card class="flex flex-col gap-6">
-        <h2 class="text-2xl font-light tracking-widest">Personal Data</h2>
-        <div class="flex flex-col gap-4">
-          <FormField
-            v-for="field in personalDataStore.fields"
-            :key="field.name"
-            :field="field"
-            :store="personalDataStore"
-          />
-        </div>
-      </Card>
+      <OrderData />
+      <PersonalData />
     </div>
     <div class="flex mt-8 justify-end">
       <Button

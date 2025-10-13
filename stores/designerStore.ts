@@ -46,6 +46,13 @@ export const useDesignerStore = defineStore("designer", () => {
     selectedMotive.value = null;
   }
 
+  const total = computed(() => {
+    return (
+      (selectedColor.value?.price || 0) +
+      (selectedMotive.value?.price || 0).toFixed(2)
+    );
+  });
+
   return {
     colors,
     motives,
@@ -57,5 +64,6 @@ export const useDesignerStore = defineStore("designer", () => {
     setSelectedMotive,
     showPriceOf,
     reset,
+    total,
   };
 });
