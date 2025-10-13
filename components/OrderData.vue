@@ -10,11 +10,11 @@ const designerStore = useDesignerStore();
     <ul class="font-medium text-xl flex flex-col gap-2">
       <li v-if="designerStore.selectedColor" class="flex justify-between">
         <span>Shirt:</span>
-        <span> {{ designerStore.selectedColor.price.toFixed(2) }}$ </span>
+        <span> {{ designerStore.selectedColor.price.toFixed(2) }}€ </span>
       </li>
       <li v-if="designerStore.selectedMotive" class="flex justify-between">
         <span>Motive:</span>
-        <span> {{ designerStore.selectedMotive.price.toFixed(2) }}$ </span>
+        <span> {{ designerStore.selectedMotive.price.toFixed(2) }}€ </span>
       </li>
     </ul>
 
@@ -22,9 +22,7 @@ const designerStore = useDesignerStore();
       <hr />
       <div class="flex justify-between font-medium text-xl">
         <span>Total:</span>
-        <span>
-          {{ designerStore.total }}
-        </span>
+        <span> {{ designerStore.total }}€ </span>
       </div>
     </div>
   </Card>

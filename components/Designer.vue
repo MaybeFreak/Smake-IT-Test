@@ -96,7 +96,7 @@ const total = computed(() => {
       </Card>
       <div class="md:hidden flex flex-col gap-4">
         <span v-if="total" class="mr-4 font-medium text-2xl">
-          Total: {{ total }}$
+          Total: {{ total }}€
         </span>
         <Button to="/checkout">Go to Checkout</Button>
       </div>

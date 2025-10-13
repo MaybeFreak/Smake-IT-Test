@@ -31,8 +31,8 @@ const total = computed(() => {
       <h1 class="text-primary text-2xl">{{ metaStore.title }}</h1>
       <div class="hidden md:flex items-center">
         <div v-if="route.path === '/'" class="flex items-center gap-4">
-          <span v-if="total" class="mr-4 font-medium text-2xl">
-            {{ total }}$
+          <span v-if="designerStore.total" class="mr-4 font-medium text-2xl">
+            {{ designerStore.total }}€
           </span>
           <Button to="/checkout">Go to Checkout</Button>
         </div>
