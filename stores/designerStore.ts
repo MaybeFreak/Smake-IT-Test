@@ -48,9 +48,8 @@ export const useDesignerStore = defineStore("designer", () => {
 
   const total = computed(() => {
     return (
-      (selectedColor.value?.price || 0) +
-      (selectedMotive.value?.price || 0).toFixed(2)
-    );
+      (selectedColor.value?.price || 0) + (selectedMotive.value?.price || 0)
+    ).toFixed(2);
   });
 
   return {

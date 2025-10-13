@@ -23,3 +23,16 @@ export type Motive = z.infer<typeof motivesSchema>;
 export const motivesGetSchema = z.array(motivesSchema);
 
 export type MotivesGetResponse = z.infer<typeof motivesGetSchema>;
+
+export const orderErrorResSchema = z.object({
+  statusText: z.string(),
+  message: z.string(),
+  errors: z
+    .object({
+      name: z.array(z.string()),
+      address: z.array(z.string()),
+    })
+    .partial(),
+});
+
+export type OrderErrorResponse = z.infer<typeof orderErrorResSchema>;

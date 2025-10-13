@@ -1,67 +1,53 @@
-import { BaseFormField, FormFields } from "~/types/utils/useFormFunctionality";
+import { BaseFormField, FormField } from "~/types/utils/useFormFunctionality";
 
-export default function useFormFunctionality(formFields: BaseFormField[]) {
-  const fieldData = buildFormFieldData(formFields);
+export default function useFormFunctionality<
+  FieldKeys extends readonly string[]
+>(formFields: Record<FieldKeys[number], BaseFormField>) {
+  const formData = extendBaseFormFieldWithFormData(formFields);
+  const fields = ref(formData) as Ref<Record<FieldKeys[number], FormField>>;
 
-  const fields = ref(fieldData);
-  function setFieldValue(fieldName: FormFields[number]["name"], value: any) {
-    const field = fields.value.find((f) => f.name === fieldName);
-    if (field) {
-      (field as any).value = value;
-      // validateField(fieldName); // Client side validation on input
-    }
+  function setFieldValue(fieldName: FieldKeys[number], value: string) {
+    fields.value[fieldName].value = value;
   }
 
-  function setFieldTouched(
-    fieldName: FormFields[number]["name"],
-    touched: boolean
-  ) {
-    const field = fields.value.find((f) => f.name === fieldName);
-    if (field) {
-      (field as any).touched = touched;
-      // validateField(fieldName); // Client side validation on blur
-    }
+  function setFieldTouched(fieldName: FieldKeys[number], touched: boolean) {
+    fields.value[fieldName].touched = touched;
   }
 
-  function validateField(fieldName: FormFields[number]["name"]) {
-    const field = formFields.find((f) => f.name === fieldName);
-    if (field && field.validator) {
-      try {
-        field.validator(fields.value.find((f) => f.name === fieldName)?.value);
-        setFieldError(fieldName, null);
-      } catch (error) {
-        setFieldError(fieldName, (error as Error).message);
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function setFieldError(
-    fieldName: FormFields[number]["name"],
-    error: string | null
-  ) {
-    const field = fields.value.find((f) => f.name === fieldName);
-    if (field) {
-      (field as any).error = error;
-    }
+  function setFieldError(fieldName: FieldKeys[number], error: string | null) {
+    fields.value[fieldName].error = error;
   }
 
   const hasErrors = computed(() => {
-    return fields.value.some((field) => field.error !== null);
+    return Object.values<FormField>(fields.value).some(
+      (field) => field.error !== null
+    );
   });
 
+  function setAllFieldsAsTouched() {
+    Object.keys(fields.value).forEach((field) =>
+      setFieldTouched(field as FieldKeys[number], true)
+    );
+  }
+
+  function resetAllFieldErrors() {
+    Object.keys(fields.value).forEach((field) =>
+      setFieldError(field as FieldKeys[number], null)
+    );
+  }
+
   function resetForm() {
-    fields.value = buildFormFieldData(formFields);
+    fields.value = extendBaseFormFieldWithFormData(formFields);
   }
 
   return {
     fields,
     setFieldValue,
     setFieldTouched,
-    validateField,
     setFieldError,
     hasErrors,
+    setAllFieldsAsTouched,
+    resetAllFieldErrors,
     resetForm,
   };
 }
