@@ -6,21 +6,6 @@ const route = useRoute();
 const router = useRouter();
 
 const designerStore = useDesignerStore();
-
-const total = computed(() => {
-  let sum = 0;
-  if (designerStore.selectedColor) {
-    sum += designerStore.selectedColor.price;
-  }
-  if (designerStore.selectedMotive) {
-    sum += designerStore.selectedMotive.price;
-  }
-
-  if (sum <= 0) {
-    return false;
-  }
-  return sum.toFixed(2);
-});
 </script>
 
 <template>
